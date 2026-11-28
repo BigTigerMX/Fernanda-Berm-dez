@@ -248,6 +248,12 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 }
 @media (max-width: 860px) {
   .portada { grid-template-columns: 1fr; padding-top: calc(var(--barra) + 36px); }
+  /* en una sola columna la portada va centrada: nombre, una frase y los botones (28 nov, Luis: «al principio hay un chingo de texto») */
+  .portada__texto { text-align: center; }
+  .portada__texto .etiqueta::before { display: none; }
+  .nombre .ln--2 { margin-left: 0; }
+  .bajada, .intro { margin-left: auto; margin-right: auto; }
+  .acciones { justify-content: center; }
   .retrato { justify-self: center; width: min(86%, 340px); margin-top: 8px; }
   .retrato__ramita { left: -40px; width: 110px; }
   .ficha { margin: -56px 0 0 -14px; }
@@ -263,12 +269,11 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 @media (max-width: 560px) {
   body { font-size: 16px; }
   .marca__txt small { display: none; }
-  .nombre .ln--2 { margin-left: 18px; }
   .cifras { grid-template-columns: 1fr; gap: 14px; }
   .cifras li + li { padding-left: 0; border-left: 0; padding-top: 14px; border-top: 1px solid var(--borde); }
   .tabla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .el { min-height: 172px; }
-  .acciones .boton { flex: 1 1 100%; justify-content: space-between; }
+  .acciones .boton { flex: 1 1 100%; justify-content: center; }
   .ficha-dl { flex: 1 1 calc(50% - 10px); }
   .via { grid-template-columns: 1fr; gap: 10px; } .via__r { grid-column: auto; }
   .via__v { font-size: 20px; } .copiar { justify-self: start; }

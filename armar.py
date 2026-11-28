@@ -173,10 +173,10 @@ def pagina():
 <main>
 <section class="portada" id="inicio">
   <div class="portada__texto">
-    <p class="etiqueta ent ent--1"{en("Regulatory Affairs · COFEPRIS · Mexico and LATAM")}>Asuntos regulatorios · COFEPRIS · México y LATAM</p>
+    <p class="etiqueta ent ent--1"{en("Regulatory Affairs · COFEPRIS")}>Asuntos regulatorios · COFEPRIS</p>
     <h1 class="nombre"><span class="ln"><span class="ln__i">Fernanda</span></span><span class="ln ln--2"><span class="ln__i"><em>Ramos</em></span></span></h1>
-    <p class="bajada ent ent--2"{en("Sanitary registration and compliance for medicines, medical devices, food supplements and cosmetics.")}>Registro sanitario y cumplimiento para medicamentos, dispositivos médicos, suplementos y cosméticos.</p>
-    <p class="intro ent ent--3"{en("Pharmaceutical Biotechnology Chemist with a Master’s in Quality Management, now specialising in Sanitary Regulation of Medicines and Vaccines. Filings before COFEPRIS, VUCEM and FDA, internal auditing, and ISO 9001 and ISO 13485 quality systems.")}>Químico Farmacéutico Biotecnólogo con maestría en Gestión de la Calidad y especialidad en curso en Regulación Sanitaria de Medicamentos y Vacunas. Trámites ante COFEPRIS, VUCEM y FDA, auditoría interna y sistemas de calidad ISO 9001 e ISO 13485.</p>
+    <p class="bajada ent ent--2"{en("Sanitary registration and regulatory compliance in Mexico and LATAM.")}>Registro sanitario y cumplimiento regulatorio en México y LATAM.</p>
+    <p class="intro ent ent--3"{en("Pharmaceutical Biotechnology Chemist with a Master’s in Quality Management and 6 years in regulatory affairs.")}>Químico Farmacéutico Biotecnólogo con maestría en Gestión de la Calidad y 6 años en asuntos regulatorios.</p>
     <div class="acciones ent ent--4">
       <a class="boton boton--lleno" href="{cv('es', 'pdf')}" data-en-href="{cv('en', 'pdf')}" download><span{en("Download résumé")}>Descargar currículum</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M3 14.5h10"/></svg></a>
       <a class="boton" href="#contacto"><span{en("Get in touch")}>Escribirme</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
