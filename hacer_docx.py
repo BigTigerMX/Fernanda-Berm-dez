@@ -24,14 +24,14 @@ from contenido import DATOS, ES, EN   # noqa: E402
 
 MARGEN = 0.62
 ANCHO = Inches(8.5 - MARGEN * 2)      # calculado, no recordado
-MARINO = RGBColor(0x0F, 0x3D, 0x2E)      # aquí es el verde de la marca; el nombre se queda para no tocar las funciones
-GRAFITO = RGBColor(0x0B, 0x22, 0x19)
-CUERPO = RGBColor(0x26, 0x30, 0x2B)
-GRIS = RGBColor(0x4E, 0x5C, 0x55)
+MARINO = RGBColor(0x12, 0x30, 0x5A)      # azul marino de la marca (28 nov: Fernanda pidió explorar azul marino en vez de verde)
+GRAFITO = RGBColor(0x0B, 0x1A, 0x30)
+CUERPO = RGBColor(0x26, 0x2C, 0x36)
+GRIS = RGBColor(0x4E, 0x5A, 0x6B)
 LATON = RGBColor(0x9A, 0x74, 0x34)
 
 
-def filete(par, grosor=6, color="C6D2CB", espacio=3):
+def filete(par, grosor=6, color="C8D1DE", espacio=3):
     pPr = par._p.get_or_add_pPr(); bdr = OxmlElement("w:pBdr"); b = OxmlElement("w:bottom")
     for k, v in (("w:val", "single"), ("w:sz", str(grosor)), ("w:space", str(espacio)), ("w:color", color)): b.set(qn(k), v)
     bdr.append(b); pPr.append(bdr)
@@ -73,7 +73,7 @@ def construir(d, destino):
 
     par = p(doc, despues=1, interlineado=1.0); tramo(par, DATOS["nombre"], tam=26, negrita=False, color=GRAFITO, fuente="Georgia")
     par = p(doc, despues=4); tramo(par, f"{d['titulo']} | {d['bajada']}", tam=9.8, negrita=True, color=MARINO, mayus=True, espaciado=8)
-    par = p(doc, despues=2); tramo(par, "  |  ".join([DATOS["tel"], DATOS["correo"]]), tam=9.8, color=CUERPO)
+    par = p(doc, despues=2); tramo(par, "  |  ".join([DATOS["ciudad"], DATOS["tel"], DATOS["correo"], DATOS["linkedin"]]), tam=9.8, color=CUERPO)
     filete(par, grosor=18, color="0B2219", espacio=6)
 
     encabezado(doc, d["h_perfil"])

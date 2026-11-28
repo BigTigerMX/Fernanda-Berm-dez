@@ -46,7 +46,7 @@ def ramita(clase, hojas=7, alto=520, semilla=3):
 FREYR, MINO, HERB, TRUE = "Freyr", "Mino Labs", "Herbion", "Truemed"
 AMBITOS = [  # símbolo, familia, español, inglés, dónde
     ("Tc", "tramite", "Trámites ante COFEPRIS", "COFEPRIS filings", [FREYR, MINO, HERB, TRUE]),
-    ("Rs", "tramite", "Registro sanitario", "Sanitary registration", [HERB, TRUE]),
+    ("Rs", "tramite", "Registro sanitario", "Sanitary registration", [FREYR, HERB, TRUE]),
     ("Ie", "tramite", "Importación y exportación", "Import and export", [FREYR, MINO, HERB]),
     ("Pu", "tramite", "Publicidad", "Advertising", [FREYR, MINO]),
     ("Me", "producto", "Medicamentos", "Medicines", [FREYR, MINO]),
@@ -61,13 +61,13 @@ AMBITOS = [  # símbolo, familia, español, inglés, dónde
 FAMILIAS = {"tramite": ("Trámites", "Filings"), "producto": ("Productos regulados", "Regulated products"), "vigilancia": ("Vigilancia y calidad", "Surveillance and quality")}
 
 # la normatividad que nombra su CV, tal cual
-NORMAS = ["COFEPRIS", "VUCEM", "FDA 21 CFR 820", "ISO 13485", "ISO 9001:2015", "ISO 19011", "NOM-241", "NOM-240", "NOM-073",
+NORMAS = ["COFEPRIS", "VUCEM", "FDA 21 CFR 820", "ISO 13485", "ISO 9001:2015", "ISO 19011", "NOM-241", "NOM-240", "NOM-220", "NOM-137", "NOM-073",
           "NOM-072", "NOM-248", "NOM-251", "LGS", "RIS", "BPM", "BPD", "BPAD", "LGSMP", "CEMAR", "CMN"]
 
-HABILIDADES = [("Gestión de solicitudes", "Application filing"), ("Sometimientos regulatorios", "Regulatory submissions"),
-               ("Gestión de proyectos", "Project management"), ("Asuntos regulatorios", "Regulatory affairs"),
-               ("Sensibilidad intercultural", "Cultural awareness"), ("Pensamiento estratégico", "Strategic thinking"),
-               ("Comunicación", "Communication"), ("Atención al detalle", "Attention to detail"), ("Cumplimiento de plazos", "Timelines")]
+# su renglón «Liderazgo y gestión» de Competencias clave, tal cual
+HABILIDADES = [("Estrategia regulatoria", "Regulatory strategy"), ("Coordinación de equipos multidisciplinarios", "Coordinating multidisciplinary teams"),
+               ("Gestión de proyectos y plazos", "Project and timeline management"), ("Asesoría a áreas comerciales y de marketing", "Advice to commercial and marketing teams"),
+               ("Relación con la autoridad sanitaria", "Relationship with the health authority"), ("Comunicación intercultural", "Intercultural communication")]
 MCER = ["A1", "A2", "B1", "B2", "C1", "C2"]
 
 def resaltar(t):
@@ -85,6 +85,7 @@ def pagina():
     cv = lambda idioma, ext: f"cv/{BASE}-{idioma}.{ext}"
     tel = f'<a href="{c["tel_href"]}">{e(c["tel"])}</a>'
     correo = f'<a href="mailto:{c["correo"]}">{e(c["correo"])}</a>'
+    linkedin = f'<a href="{c["linkedin_href"]}" rel="noopener">{e(c["linkedin"])}</a>'
 
     tabla = "".join(
         f'<li class="el el--{fam} rv" style="--i:{i}"><span class="el__n" aria-label="en {len(d)} puestos">{len(d)}</span>'
@@ -142,7 +143,7 @@ def pagina():
 <meta name="robots" content="noindex">
 <title>Fernanda Ramos · Asuntos Regulatorios</title>
 <meta name="description" content="Fernanda Ramos, consultora en asuntos regulatorios: trámites ante COFEPRIS, registro sanitario, dispositivos médicos y sistemas de calidad en México y LATAM.">
-<meta name="theme-color" content="#0B2219">
+<meta name="theme-color" content="#0B1A30">
 <meta property="og:title" content="Fernanda Ramos · Asuntos Regulatorios">
 <meta property="og:description" content="Trámites ante COFEPRIS, registro sanitario, dispositivos médicos y sistemas de calidad en México y LATAM.">
 <meta property="og:type" content="profile">
@@ -175,7 +176,7 @@ def pagina():
     <p class="etiqueta ent ent--1"{en("Regulatory Affairs · COFEPRIS · Mexico and LATAM")}>Asuntos regulatorios · COFEPRIS · México y LATAM</p>
     <h1 class="nombre"><span class="ln"><span class="ln__i">Fernanda</span></span><span class="ln ln--2"><span class="ln__i"><em>Ramos</em></span></span></h1>
     <p class="bajada ent ent--2"{en("Sanitary registration and compliance for medicines, medical devices, food supplements and cosmetics.")}>Registro sanitario y cumplimiento para medicamentos, dispositivos médicos, suplementos y cosméticos.</p>
-    <p class="intro ent ent--3"{en("Pharmaceutical Biotechnology Chemist with a Master’s in Quality Management. Filings before COFEPRIS, VUCEM and FDA, internal auditing, and ISO 9001 and ISO 13485 quality systems.")}>Químico Farmacéutico Biotecnólogo con maestría en Gestión de la Calidad. Trámites ante COFEPRIS, VUCEM y FDA, auditoría interna y sistemas de calidad ISO 9001 e ISO 13485.</p>
+    <p class="intro ent ent--3"{en("Pharmaceutical Biotechnology Chemist with a Master’s in Quality Management, now specialising in Sanitary Regulation of Medicines and Vaccines. Filings before COFEPRIS, VUCEM and FDA, internal auditing, and ISO 9001 and ISO 13485 quality systems.")}>Químico Farmacéutico Biotecnólogo con maestría en Gestión de la Calidad y especialidad en curso en Regulación Sanitaria de Medicamentos y Vacunas. Trámites ante COFEPRIS, VUCEM y FDA, auditoría interna y sistemas de calidad ISO 9001 e ISO 13485.</p>
     <div class="acciones ent ent--4">
       <a class="boton boton--lleno" href="{cv('es', 'pdf')}" data-en-href="{cv('en', 'pdf')}" download><span{en("Download résumé")}>Descargar currículum</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v10M3.5 7.5 8 12l4.5-4.5M3 14.5h10"/></svg></a>
       <a class="boton" href="#contacto"><span{en("Get in touch")}>Escribirme</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
@@ -187,7 +188,7 @@ def pagina():
     <figcaption class="ficha">
       <p class="ficha__cab"><span{en("Technical data sheet")}>Ficha técnica</span><span>FR</span></p>
       <dl>
-        <div><dt{en("Education")}>Formación</dt><dd{en("B.Sc. Pharm. Biotech. Chem. · M. Quality Mgmt.")}>QFB · Maestría en Gestión de la Calidad</dd></div>
+        <div><dt{en("Education")}>Formación</dt><dd{en("B.Sc. Pharm. Biotech. Chem. · M. Quality Mgmt. · Specialisation in progress")}>QFB · Maestría en Gestión de la Calidad · Especialidad en curso</dd></div>
         <div><dt{en("Filings")}>Trámites</dt><dd>COFEPRIS · VUCEM · FDA</dd></div>
         <div><dt{en("Scope")}>Alcance</dt><dd{en("Mexico and LATAM")}>México y LATAM</dd></div>
         <div><dt{en("Languages")}>Idiomas</dt><dd{en("English C2 · German B2")}>Inglés C2 · Alemán B2</dd></div>
@@ -196,7 +197,7 @@ def pagina():
     </figcaption>
   </figure>
   <ul class="cifras ent ent--5">
-    <li><b data-cuenta="4">4</b><span{en("years in regulatory affairs")}>años en asuntos regulatorios</span></li>
+    <li><b data-cuenta="6">6</b><span{en("years in regulatory affairs")}>años en asuntos regulatorios</span></li>
     <li><b data-cuenta="5">5</b><span{en("product categories")}>categorías de producto</span></li>
     <li><b data-cuenta="7">7</b><span{en("certifications and diplomas")}>certificaciones y diplomados</span></li>
   </ul>
@@ -248,6 +249,7 @@ def pagina():
     <li class="via rv"><span class="via__r"{en("Email")}>Correo</span><span class="via__v">{correo}</span>
       <button class="copiar" type="button" data-copiar="{c['correo']}" data-ok="Copiado" data-en-data-ok="Copied"><span{en("Copy")}>Copiar</span></button></li>
     <li class="via rv"><span class="via__r"{en("Phone")}>Teléfono</span><span class="via__v">{tel}</span></li>
+    <li class="via rv"><span class="via__r">LinkedIn</span><span class="via__v">{linkedin}</span></li>
   </ul>
   <div class="descargas rv"><p class="mini"{en("Résumé")}>Currículum</p>
     <a class="ficha-dl" href="{cv('es', 'pdf')}" download><b>PDF</b><span>Español</span></a>
@@ -263,8 +265,8 @@ def pagina():
 """
 
 def favicon():
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -1700 2600 2200"><rect x="-300" y="-1700" width="2600" height="2200" rx="420" fill="#0B2219"/>'
-            f'<path d="{G["F"]["d"]}" transform="scale(1 -1)" fill="#EEF1E6"/><path d="{G["R"]["d"]}" transform="translate(860 300) scale(1 -1)" fill="#C9A86A"/></svg>')
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-300 -1700 2600 2200"><rect x="-300" y="-1700" width="2600" height="2200" rx="420" fill="#0B1A30"/>'
+            f'<path d="{G["F"]["d"]}" transform="scale(1 -1)" fill="#EEF1F6"/><path d="{G["R"]["d"]}" transform="translate(860 300) scale(1 -1)" fill="#C9A86A"/></svg>')
 
 if __name__ == "__main__":
     h = pagina()

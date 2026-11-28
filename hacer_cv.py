@@ -31,44 +31,44 @@ CSS = """
 @page :first { margin-top: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-body { width: 8.5in; font: 400 calc(9.3pt * var(--k)) / 1.36 "Instrument CV", sans-serif; color: #26302B; font-feature-settings: "liga" 0; }
+body { width: 8.5in; font: 400 calc(9.3pt * var(--k)) / 1.36 "Instrument CV", sans-serif; color: #262C36; font-feature-settings: "liga" 0; }
 a { color: inherit; text-decoration: none; }
 .hoja { width: 8.5in; }
-.franja { height: .16in; background: #0B2219; border-bottom: 2pt solid #C9A86A; }
+.franja { height: .16in; background: #0B1A30; border-bottom: 2pt solid #C9A86A; }
 .cab { position: relative; padding: calc(.3in * var(--k)) .6in calc(.16in * var(--k)); }
 .mono { position: absolute; right: .55in; top: calc(.22in * var(--k)); width: 1.05in; }
-h1 { font: 500 calc(30pt * var(--k)) / 1 "Newsreader CV", serif; letter-spacing: -.015em; color: #0B2219; }
-.titulo { margin-top: calc(5pt * var(--k)); font-weight: 600; font-size: calc(9.2pt * var(--k)); letter-spacing: .05em; text-transform: uppercase; color: #145A43; max-width: 6.1in; }
-.contacto { margin-top: calc(7pt * var(--k)); font-size: calc(9pt * var(--k)); color: #33403A; }
+h1 { font: 500 calc(30pt * var(--k)) / 1 "Newsreader CV", serif; letter-spacing: -.015em; color: #0B1A30; }
+.titulo { margin-top: calc(5pt * var(--k)); font-weight: 600; font-size: calc(9.2pt * var(--k)); letter-spacing: .05em; text-transform: uppercase; color: #1F4E8C; max-width: 6.1in; }
+.contacto { margin-top: calc(7pt * var(--k)); font-size: calc(9pt * var(--k)); color: #333C4A; }
 .contacto i { font-style: normal; color: #B08A48; padding: 0 .5em; }
 .cuerpo { padding: 0 .6in; }
-h2 { display: flex; align-items: center; gap: 7pt; margin: calc(10pt * var(--k)) 0 calc(4.5pt * var(--k)); font: 600 calc(9.3pt * var(--k)) / 1 "Instrument CV", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #0F3D2E; }
+h2 { display: flex; align-items: center; gap: 7pt; margin: calc(10pt * var(--k)) 0 calc(4.5pt * var(--k)); font: 600 calc(9.3pt * var(--k)) / 1 "Instrument CV", sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #12305A; }
 h2::before { content: ""; width: 5pt; height: 8pt; border-radius: 100%% 0 100%% 0; background: #C9A86A; transform: rotate(12deg); }
-h2::after { content: ""; flex: 1; height: .6pt; background: #C6D2CB; }
-.perfil { color: #26302B; }
+h2::after { content: ""; flex: 1; height: .6pt; background: #C8D1DE; }
+.perfil { color: #262C36; }
 .comp p { margin-bottom: calc(1.4pt * var(--k)); }
-.comp b, .idi b { font-weight: 600; color: #0F3D2E; }
+.comp b, .idi b { font-weight: 600; color: #12305A; }
 .puesto { margin-top: calc(6.5pt * var(--k)); break-inside: avoid; }
 .puesto:first-of-type { margin-top: 0; }
 .puesto__cab { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-h3 { font: 600 calc(10.2pt * var(--k)) / 1.25 "Instrument CV", sans-serif; color: #0B2219; }
-h3 span { font-weight: 500; color: #145A43; }
-.fechas { flex: none; font-weight: 500; font-size: calc(8.8pt * var(--k)); color: #4E5C55; white-space: nowrap; }
-.area { font: italic 400 calc(9.6pt * var(--k)) / 1.3 "Newsreader CV", serif; color: #3F5A4D; }
+h3 { font: 600 calc(10.2pt * var(--k)) / 1.25 "Instrument CV", sans-serif; color: #0B1A30; }
+h3 span { font-weight: 500; color: #1F4E8C; }
+.fechas { flex: none; font-weight: 500; font-size: calc(8.8pt * var(--k)); color: #4E5A6B; white-space: nowrap; }
+.area { font: italic 400 calc(9.6pt * var(--k)) / 1.3 "Newsreader CV", serif; color: #3E5272; }
 ul { list-style: none; margin-top: calc(1.6pt * var(--k)); }
 li { position: relative; padding-left: 10pt; margin-top: calc(1pt * var(--k)); }
 li::before { content: ""; position: absolute; left: 1.5pt; top: .55em; width: 3.4pt; height: 3.4pt; border-radius: 50%%; background: #B08A48; }
 .linea { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-bottom: calc(1.6pt * var(--k)); }
-.linea b { font-weight: 600; color: #0B2219; }
-.idi span + span::before { content: "   ·   "; color: #8A978F; white-space: pre; }
+.linea b { font-weight: 600; color: #0B1A30; }
+.idi span + span::before { content: "   ·   "; color: #8A95A6; white-space: pre; }
 """
 
 def pagina(d, k):
     c = DATOS
     mono = (f'<svg class="mono" viewBox="-140 -1560 2320 1900" aria-hidden="true">'
-            f'<path d="{G["F"]["d"]}" transform="scale(1 -1)" fill="#0B2219" fill-opacity=".09"/>'
+            f'<path d="{G["F"]["d"]}" transform="scale(1 -1)" fill="#0B1A30" fill-opacity=".09"/>'
             f'<path d="{G["R"]["d"]}" transform="translate(860 300) scale(1 -1)" fill="#C9A86A" fill-opacity=".3"/></svg>')
-    contacto = " <i>|</i> ".join([f'<a href="{c["tel_href"]}">{e(c["tel"])}</a>', f'<a href="mailto:{c["correo"]}">{e(c["correo"])}</a>'])
+    contacto = " <i>|</i> ".join([e(c["ciudad"]), f'<a href="{c["tel_href"]}">{e(c["tel"])}</a>', f'<a href="mailto:{c["correo"]}">{e(c["correo"])}</a>', f'<a href="{c["linkedin_href"]}">{e(c["linkedin"])}</a>'])
     comp = "".join(f"<p><b>{e(r)}:</b> {e(v)}</p>" for r, v in d["comp"])
     exp = ""
     for p in d["exp"]:
