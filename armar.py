@@ -183,7 +183,7 @@ def pagina():
     </div>
   </div>
   <figure class="retrato ent ent--r">
-    <div class="retrato__arco"><img src="img/fernanda.webp" alt="Retrato de Fernanda Ramos" data-en-alt="Portrait of Fernanda Ramos" width="342" height="600" decoding="async"></div>
+    <div class="retrato__arco"><img src="img/fernanda.webp" alt="Retrato de Fernanda Ramos" data-en-alt="Portrait of Fernanda Ramos" width="342" height="470" decoding="async"></div>
     {ramita("retrato__ramita", 6, 460, 7)}
     <figcaption class="ficha">
       <p class="ficha__cab"><span{en("Technical data sheet")}>Ficha técnica</span><span>FR</span></p>

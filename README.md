@@ -17,7 +17,6 @@ El texto del CV vive en `contenido.py`; la página lo toma de ahí.
 
 ## Pendiente de Fernanda (nada de esto se inventó)
 - Autorizar que salga en buscadores: hoy lleva `noindex`.
-- Foto: pidió cambiarla, pero no llegó con el CV (sólo llegó el PDF). Sigue la de su CV anterior (207×315 px).
 - Colores: el 28 nov pidió «explorar algo azul marino». Quedó en azul marino con el mismo latón y marfil;
   el verde esmeralda está en el historial de git (commit ab3990f) si prefiere regresar.
 
@@ -28,3 +27,4 @@ El texto del CV vive en `contenido.py`; la página lo toma de ahí.
 - Mino Labs termina en jun 2024: ya no se cruza con Freyr.
 - LinkedIn y ciudad: ya vienen en su CV, van en la página y en los currículums.
 - Perfil, competencias y logros de cada puesto: tal como los redactó en su CV nuevo.
+- Foto: la de estudio que mandó (aretes de perla), recortada al arco de la portada (684×940, el doble de lo que se ve).
