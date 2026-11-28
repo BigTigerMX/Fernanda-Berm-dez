@@ -55,7 +55,7 @@
       LAT = { tenue: capa(w + 40 * dpr, h + 40 * dpr), viva: capa(w + 40 * dpr, h + 40 * dpr), puntos: [], R: 300 * dpr };
       LAT.luz = capa(LAT.R * 2, LAT.R * 2);
       var a = LAT.tenue.getContext('2d'), b = LAT.viva.getContext('2d');
-      [a, b].forEach(function (g, k) { g.strokeStyle = k ? 'rgba(159,203,178,.6)' : 'rgba(159,203,178,.085)'; g.lineWidth = dpr; g.beginPath(); });
+      [a, b].forEach(function (g, k) { g.strokeStyle = k ? 'rgba(169,194,228,.6)' : 'rgba(169,194,228,.085)'; g.lineWidth = dpr; g.beginPath(); });
       sem = 7;
       for (var fila = -1; fila * dy < h + 40 * dpr + s; fila++) for (var col = -1; col * dx < w + 40 * dpr + dx; col++) {
         var cx = col * dx + (fila % 2 ? dx / 2 : 0), cy = fila * dy;
@@ -77,7 +77,7 @@
       HOJAS = []; for (var i = 0; i < 24; i++) HOJAS.push({ x: azar() * w, y: azar() * h, L: (14 + azar() * 22) * d, r: azar() * 6.28, vr: (azar() - 0.5) * 0.6, vy: (10 + azar() * 16) * d, f: azar() * 6.28 });
       TRAZOS = [0.3, 0.52, 0.72, 0.88].map(function (y, k) {
         var picos = []; for (var j = 0; j < 7; j++) picos.push({ x: azar() * 1.7 * w, a: (0.03 + azar() * (k === 1 ? 0.16 : 0.09)) * h, s: (6 + azar() * 22) * d });
-        return { y: y * h, picos: picos, P: 1.7 * w, v: (14 + k * 6) * d, col: k === 1 ? '201,168,106' : '159,203,178', al: k === 1 ? 0.32 : 0.18 };
+        return { y: y * h, picos: picos, P: 1.7 * w, v: (14 + k * 6) * d, col: k === 1 ? '201,168,106' : '169,194,228', al: k === 1 ? 0.32 : 0.18 };
       });
       BURB = []; for (var m = 0; m < 40; m++) BURB.push({ x: azar() * w, y: azar() * h, r: (2 + Math.pow(azar(), 2) * 16) * d, vy: (12 + azar() * 22) * d, f: azar() * 6.28 });
       var anillo = []; for (var q = 0; q < 6; q++) anillo.push([Math.cos(q * Math.PI / 3), Math.sin(q * Math.PI / 3), 0]);
@@ -109,7 +109,7 @@
         }
       },
       function hojas(g, a, t, dt) {
-        g.globalAlpha = a; g.lineWidth = 1.1 * FD.dpr; g.strokeStyle = 'rgba(159,203,178,.34)';
+        g.globalAlpha = a; g.lineWidth = 1.1 * FD.dpr; g.strokeStyle = 'rgba(169,194,228,.34)';
         for (var i = 0; i < HOJAS.length; i++) {
           var o = HOJAS[i]; o.y += o.vy * dt * VEL; o.r += o.vr * dt * VEL; o.x += Math.sin(t * 0.0005 * VEL + o.f) * 0.5 * FD.dpr;
           if (o.y > FD.h + 40) { o.y = -40; o.x = azar() * FD.w; }
@@ -139,7 +139,7 @@
           var b = BURB[i]; b.y -= b.vy * dt * VEL; var x = b.x + Math.sin(t * 0.0011 * VEL + b.f) * 8 * FD.dpr;
           if (b.y < -30) { b.y = FD.h + 30; b.x = azar() * FD.w; }
           g.beginPath(); g.arc(x, b.y, b.r, 0, 6.2832);
-          if (b.r < 4 * FD.dpr) { g.fillStyle = 'rgba(201,168,106,.42)'; g.fill(); } else { g.strokeStyle = 'rgba(159,203,178,.4)'; g.stroke(); g.beginPath(); g.arc(x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.18, 0, 6.2832); g.fillStyle = 'rgba(238,241,230,.16)'; g.fill(); }
+          if (b.r < 4 * FD.dpr) { g.fillStyle = 'rgba(201,168,106,.42)'; g.fill(); } else { g.strokeStyle = 'rgba(169,194,228,.4)'; g.stroke(); g.beginPath(); g.arc(x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.18, 0, 6.2832); g.fillStyle = 'rgba(238,241,246,.16)'; g.fill(); }
         }
       },
       function moleculas(g, a, t, dt) {
@@ -148,9 +148,9 @@
           var M = MOLS[i]; M.ax += M.vx * dt * VEL; M.ay += M.vy * dt * VEL;
           var ca = Math.cos(M.ay), sa = Math.sin(M.ay), cb = Math.cos(M.ax), sb = Math.sin(M.ax), cy = M.y + Math.sin(t * 0.0004 * VEL + i) * M.dy * 3;
           var pr = M.m.at.map(function (p) { var x = p[0] * ca + p[2] * sa, z = -p[0] * sa + p[2] * ca, y = p[1] * cb - z * sb; z = p[1] * sb + z * cb; var f = 1 / (1 + z * 0.22); return [M.x + x * M.e * f, cy + y * M.e * f, f]; });
-          g.lineWidth = 1.2 * FD.dpr; g.strokeStyle = 'rgba(159,203,178,.28)'; g.beginPath();
+          g.lineWidth = 1.2 * FD.dpr; g.strokeStyle = 'rgba(169,194,228,.28)'; g.beginPath();
           M.m.en.forEach(function (e) { g.moveTo(pr[e[0]][0], pr[e[0]][1]); g.lineTo(pr[e[1]][0], pr[e[1]][1]); }); g.stroke();
-          pr.forEach(function (p, k) { g.beginPath(); g.arc(p[0], p[1], (M.m.hetero.indexOf(k) >= 0 ? 4.6 : 3.2) * p[2] * FD.dpr, 0, 6.2832); g.fillStyle = M.m.hetero.indexOf(k) >= 0 ? 'rgba(201,168,106,.6)' : 'rgba(159,203,178,.5)'; g.fill(); });
+          pr.forEach(function (p, k) { g.beginPath(); g.arc(p[0], p[1], (M.m.hetero.indexOf(k) >= 0 ? 4.6 : 3.2) * p[2] * FD.dpr, 0, 6.2832); g.fillStyle = M.m.hetero.indexOf(k) >= 0 ? 'rgba(201,168,106,.6)' : 'rgba(169,194,228,.5)'; g.fill(); });
         }
       },
       function polen(g, a, t, dt) {
@@ -187,7 +187,7 @@
       }
       gA.clearRect(0, 0, w, h);
       for (var i = 0; i < RA.celdas.length; i++) { var q = RA.celdas[i], v = Math.max(0, Math.sin(t * 0.0009 * q.v * VEL + q.f)); if (v > 0.02) { gA.fillStyle = 'rgba(201,168,106,' + (v * 0.16).toFixed(3) + ')'; gA.fillRect(q.x * c + 1, q.y * c + 1, c - 2, c - 2); } }
-      gA.strokeStyle = 'rgba(13,42,33,.07)'; gA.lineWidth = d; gA.beginPath();
+      gA.strokeStyle = 'rgba(12,28,51,.07)'; gA.lineWidth = d; gA.beginPath();
       for (var x = 0; x <= w; x += c) { gA.moveTo(x + 0.5, 0); gA.lineTo(x + 0.5, h); }
       for (var y = 0; y <= h; y += c) { gA.moveTo(0, y + 0.5); gA.lineTo(w, y + 0.5); }
       gA.stroke();
@@ -319,7 +319,7 @@
     function cambiar() {
       var l = raiz.lang === 'en' ? 'es' : 'en';
       if (!document.body.animate) { poner(l); return; }
-      if (!barrido) { barrido = document.createElement('div'); barrido.setAttribute('aria-hidden', 'true'); barrido.style.cssText = 'position:fixed;inset:0;z-index:70;background:#11322A;transform:translateX(-101%);pointer-events:none;border-right:2px solid #C9A86A'; document.body.appendChild(barrido); }
+      if (!barrido) { barrido = document.createElement('div'); barrido.setAttribute('aria-hidden', 'true'); barrido.style.cssText = 'position:fixed;inset:0;z-index:70;background:#132845;transform:translateX(-101%);pointer-events:none;border-right:2px solid #C9A86A'; document.body.appendChild(barrido); }
       var an = barrido.animate([{ transform: 'translateX(-101%)' }, { transform: 'translateX(0)', offset: 0.5 }, { transform: 'translateX(101%)' }], { duration: suave ? 600 : 900, easing: 'cubic-bezier(.7,0,.3,1)' });
       setTimeout(function () { poner(l); }, suave ? 300 : 450);
       an.onfinish = function () { barrido.style.transform = 'translateX(-101%)'; };

@@ -1,6 +1,6 @@
 /* Fernanda Ramos · asuntos regulatorios.
    «Monografía»: el lenguaje de una farmacopea y de una etiqueta de producto (fichas técnicas, códigos en
-   monoespaciada, tabla de elementos) sobre verde esmeralda, con marfil y latón. Lo botánico —sus remedios
+   monoespaciada, tabla de elementos) sobre azul marino, con marfil y latón (28 nov: antes verde esmeralda; Fernanda pidió explorar azul marino). Lo botánico —sus remedios
    herbolarios— va en trazo único. Referencias: Cosmos, «dark green website», «pharmaceutical branding» y
    «botanical line illustration» (16 nov).
    Un solo mundo, oscuro a propósito: no hay tema claro que cambiar. La sección de ámbitos va en marfil
@@ -12,9 +12,9 @@
 @font-face { font-family: "Geist Mono"; src: url("fuentes/geist-mono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --fondo: #0B2219; --fondo-2: #0E2A20; --hoja: #11322A; --borde: #1E4537; --borde-2: #2A5A48;
-  --tinta: #EEF1E6; --tinta-2: #B3C4B9; --celadon: #9FCBB2; --laton: #C9A86A; --laton-claro: #E2C893;
-  --marfil: #F1EEE3; --marfil-2: #E6E1D2; --oscura: #0D2A21; --oscura-2: #4C6157;
+  --fondo: #0B1A30; --fondo-2: #0E2039; --hoja: #132845; --borde: #213A5C; --borde-2: #2E4C76;
+  --tinta: #EEF1F6; --tinta-2: #B4C1D4; --celadon: #A9C2E4; --laton: #C9A86A; --laton-claro: #E2C893;
+  --marfil: #F1EEE3; --marfil-2: #E6E1D2; --oscura: #0C1C33; --oscura-2: #4B5B73;
   --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
   --sans: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -32,9 +32,9 @@ a { color: inherit; }
 .saltar { position: absolute; left: 12px; top: -60px; z-index: 90; padding: 10px 14px; background: var(--laton); color: var(--oscura); font-weight: 600; text-decoration: none; }
 .saltar:focus { top: 12px; }
 
-/* el fondo: terciopelo — dos luces verdes que no se mueven, y grano para que no se vea plano */
+/* el fondo: terciopelo — dos luces azules que no se mueven, y grano para que no se vea plano */
 body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
-  background: radial-gradient(60vw 50vh at 85% 8%, rgba(42, 110, 82, .38), transparent 70%), radial-gradient(70vw 60vh at 0% 100%, rgba(18, 74, 54, .5), transparent 70%); }
+  background: radial-gradient(60vw 50vh at 85% 8%, rgba(46, 86, 150, .38), transparent 70%), radial-gradient(70vw 60vh at 0% 100%, rgba(16, 46, 96, .5), transparent 70%); }
 body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
@@ -58,7 +58,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-event
 /* ═══════════ barra ═══════════ */
 .barra { position: fixed; inset: 0 0 auto; z-index: 40; height: var(--barra); display: flex; align-items: center; gap: 28px; padding: 0 var(--lado);
   transition: background-color .4s, box-shadow .4s; }
-.barra--llena { background: rgba(9, 29, 22, .92); box-shadow: 0 1px 0 var(--borde); }
+.barra--llena { background: rgba(8, 20, 38, .92); box-shadow: 0 1px 0 var(--borde); }
 .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; min-height: 44px; }
 .marca__mono { width: 46px; height: auto; fill: var(--tinta); }
 .marca__mono .tr--r { fill: var(--laton); }
@@ -78,7 +78,7 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 /* el fondo animado: un lienzo fijo detrás de todo, con una escena por sección (motor.js) */
 .fondo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
 .ambitos { isolation: isolate; } .ambitos > .fondo-ambitos { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; margin: 0; z-index: -1; pointer-events: none; }
-.js .contacto { background: rgba(7, 24, 18, .62); }
+.js .contacto { background: rgba(6, 16, 32, .62); }
 .nombre { margin: 0 0 26px; font: 300 clamp(68px, 12.4vw, 184px)/.86 var(--serif); letter-spacing: -.035em; }
 .nombre .ln { display: block; overflow: hidden; padding: .16em 0 .06em; margin-top: -.16em; }
 .nombre .ln--2 { margin-left: clamp(24px, 9vw, 150px); }
@@ -90,7 +90,7 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 
 .retrato { position: relative; margin: 0; justify-self: end; width: min(100%, 380px); }
 .retrato__arco { position: relative; overflow: hidden; aspect-ratio: 342 / 470; border-radius: 999px 999px 6px 6px; border: 1px solid var(--borde-2); background: var(--hoja); }
-.retrato__arco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11, 34, 25, .55)); }
+.retrato__arco::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(11, 26, 48, .55)); }
 .retrato__arco img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
 .retrato__ramita { position: absolute; left: -64px; bottom: 150px; width: 150px; height: auto; transform: scaleX(-1) rotate(-8deg); }
 .ficha { position: relative; z-index: 1; margin: -64px 0 0 -40px; padding: 16px 18px 14px; background: var(--marfil); color: var(--oscura); border-radius: 4px;
@@ -129,7 +129,7 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 
 /* trazo botánico: tallo, hojas y nervios */
 .tallo, .hoja, .nervio { fill: none; stroke: var(--celadon); stroke-linecap: round; stroke-linejoin: round; }
-.tallo { stroke-width: 1.6; } .hoja { stroke-width: 1.3; } .nervio { stroke-width: .9; stroke: rgba(159, 203, 178, .6); }
+.tallo { stroke-width: 1.6; } .hoja { stroke-width: 1.3; } .nervio { stroke-width: .9; stroke: rgba(169, 194, 228, .6); }
 .yema { fill: var(--laton); }
 
 /* ═══════════ ámbitos: la tabla, en marfil ═══════════ */
@@ -139,20 +139,20 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 .ambitos__nota { max-width: 52ch; margin: 20px 0 18px; color: var(--oscura-2); }
 .leyenda { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 0; padding: 0; list-style: none; font: 500 12px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--oscura-2); }
 .fam { display: flex; align-items: center; gap: 8px; } .fam i { width: 14px; height: 14px; border-radius: 3px; }
-.fam--tramite i { background: #E2D2AE; box-shadow: inset 0 0 0 1px #C4AE7E; } .fam--producto i { background: var(--oscura); } .fam--vigilancia i { background: #CFE3D6; box-shadow: inset 0 0 0 1px #9DC2AB; }
+.fam--tramite i { background: #E2D2AE; box-shadow: inset 0 0 0 1px #C4AE7E; } .fam--producto i { background: var(--oscura); } .fam--vigilancia i { background: #D2DDEE; box-shadow: inset 0 0 0 1px #9FB5D8; }
 .tabla { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; perspective: 900px; }
 .el { position: relative; display: grid; grid-template-rows: auto 1fr auto auto; min-height: 196px; padding: 14px 14px 13px; border-radius: 6px;
   transition: transform .5s var(--sale), box-shadow .5s var(--sale); transform-style: preserve-3d; }
 .el--tramite { background: #E9DCBE; color: var(--oscura); box-shadow: inset 0 0 0 1px #CDB88A; }
 .el--producto { background: var(--oscura); color: var(--tinta); }
-.el--vigilancia { background: #D3E6D9; color: var(--oscura); box-shadow: inset 0 0 0 1px #A6C8B3; }
+.el--vigilancia { background: #D7E2F1; color: var(--oscura); box-shadow: inset 0 0 0 1px #A8BCDB; }
 .el__n { font: 500 13px/1 var(--mono); }
 .el__s { align-self: center; font: 400 clamp(46px, 4.6vw, 66px)/1 var(--serif); letter-spacing: -.02em; }
 .el--producto .el__s { color: var(--laton-claro); }
 .el__nom { display: flex; align-items: flex-end; min-height: 2.5em; font: 600 14.5px/1.25 var(--sans); }
 .el__donde { margin-top: 6px; font: 400 11px/1.35 var(--mono); letter-spacing: .02em; opacity: .78; }
-.el:hover { transform: translateY(-6px) rotateX(6deg); box-shadow: 0 22px 34px -20px rgba(13, 42, 33, .55); z-index: 1; }
-.el--producto:hover { box-shadow: 0 22px 34px -18px rgba(13, 42, 33, .8), inset 0 0 0 1px var(--laton); }
+.el:hover { transform: translateY(-6px) rotateX(6deg); box-shadow: 0 22px 34px -20px rgba(12, 28, 51, .55); z-index: 1; }
+.el--producto:hover { box-shadow: 0 22px 34px -18px rgba(12, 28, 51, .8), inset 0 0 0 1px var(--laton); }
 
 /* ═══════════ trayectoria ═══════════ */
 .historial { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 2fr); gap: clamp(28px, 5vw, 90px); }
@@ -205,7 +205,7 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 .mcer li.si::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 3px; background: var(--laton); transform-origin: left; }
 
 /* ═══════════ contacto ═══════════ */
-.contacto { position: relative; overflow: hidden; padding: clamp(96px, 15vh, 170px) var(--lado) 32px; background: #071812; border-top: 1px solid var(--borde); }
+.contacto { position: relative; overflow: hidden; padding: clamp(96px, 15vh, 170px) var(--lado) 32px; background: #060F1E; border-top: 1px solid var(--borde); }
 .contacto > * { max-width: calc(1440px - 2 * var(--lado)); margin-left: auto; margin-right: auto; }
 .contacto__ramita { position: absolute; right: 4vw; top: 60px; width: clamp(150px, 18vw, 240px); height: auto; margin: 0; opacity: .7; }
 .contacto__t { margin: 0 0 48px; font: 300 clamp(64px, 12vw, 176px)/.9 var(--serif); letter-spacing: -.04em; }
@@ -225,17 +225,17 @@ html:not([lang="en"]) .idioma span:first-child, html[lang="en"] .idioma span:las
 .ficha-dl b { font: 500 12px/1 var(--mono); letter-spacing: .1em; color: var(--laton); }
 .ficha-dl span { font: 400 19px/1.2 var(--serif); }
 .ficha-dl:hover { border-color: var(--laton); background: rgba(201, 168, 106, .06); }
-.pie { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 22px; border-top: 1px solid var(--borde); font: 400 12px/1.6 var(--mono); letter-spacing: .06em; color: #93A89B; }
+.pie { display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 22px; border-top: 1px solid var(--borde); font: 400 12px/1.6 var(--mono); letter-spacing: .06em; color: #94A3B9; }
 .pie a { margin-left: auto; padding: 10px 0; color: var(--tinta); text-decoration: none; }
 
 /* ═══════════ adornos que viven fuera del flujo ═══════════ */
 .telon { display: none; }
 .enredadera { position: absolute; left: 0; top: 0; width: 70px; z-index: 1; pointer-events: none; overflow: visible; }
-.enredadera path { fill: none; stroke: rgba(159, 203, 178, .55); stroke-linecap: round; }
+.enredadera path { fill: none; stroke: rgba(169, 194, 228, .55); stroke-linecap: round; }
 .enr-hoja { transform: scale(0); transform-box: fill-box; transform-origin: 0% 50%; transition: transform .9s var(--sale); }
 .enr-hoja.brota { transform: none; }
 .luz { position: fixed; left: 0; top: 0; z-index: 2; width: 560px; height: 560px; margin: -280px 0 0 -280px; border-radius: 50%; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle, rgba(159, 203, 178, .1), transparent 62%); transform: translate3d(var(--lx, -999px), var(--ly, -999px), 0); transition: opacity .7s; }
+  background: radial-gradient(circle, rgba(169, 194, 228, .1), transparent 62%); transform: translate3d(var(--lx, -999px), var(--ly, -999px), 0); transition: opacity .7s; }
 .luz--on { opacity: 1; }
 @media (hover: none) { .luz { display: none; } }
 @media (max-width: 1099px) { .enredadera { display: none; } }
